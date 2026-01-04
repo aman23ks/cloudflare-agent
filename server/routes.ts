@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { api, errorSchemas } from "@shared/routes";
 import { z } from "zod";
 import OpenAI from "openai";
+import { ChatAgent } from "./agent";
 
 // Initialize OpenAI client with Replit AI Integration env vars
 const openai = new OpenAI({
@@ -15,6 +16,7 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  // ... existing routes
   
   // Threads
   app.get(api.threads.list.path, async (req, res) => {
